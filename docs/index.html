@@ -226,7 +226,7 @@ footer a{color:var(--mute)}
 
 <section class="install wrap" id="install">
   <h2>Install in a minute.</h2>
-  <p class="sub">Build it yourself, or grab the zip from Releases.</p>
+  <p class="sub">Download the zip from Releases (steps below), or build it yourself with the commands here.</p>
   <div class="term">
     <div class="term-top"><span></span><span></span><span></span><button class="copy" id="copy">copy</button></div>
 <pre id="cmd"><span class="c"># needs Xcode command line tools</span>
@@ -235,9 +235,9 @@ footer a{color:var(--mute)}
 <span class="p">$</span> ./scripts/build-app.sh --install</pre>
   </div>
   <div class="steps">
-    <div class="step"><span class="n">01</span><h5>Build &amp; open</h5><p>The script compiles, copies Brim to Applications and launches it.</p></div>
-    <div class="step"><span class="n">02</span><h5>Grant Accessibility</h5><p>Needed to press the media keys and keep edge clicks out of your apps. It never reads what you type.</p></div>
-    <div class="step"><span class="n">03</span><h5>Make it yours</h5><p>Menu bar → <code>Edit Settings…</code> to set corner actions and sensitivity.</p></div>
+    <div class="step"><span class="n">01</span><h5>Download &amp; unzip</h5><p><a class="release" href="#">Get Brim.zip</a>, unzip it and drag <code>Brim.app</code> into Applications. (Or build it with the commands above.)</p></div>
+    <div class="step"><span class="n">02</span><h5>Allow it to open</h5><p>Brim isn't notarized yet, so macOS warns the first time. Click <b>Done</b>, then System Settings → Privacy &amp; Security → <b>Open Anyway</b>. Or run <code>xattr -dr com.apple.quarantine /Applications/Brim.app</code>.</p></div>
+    <div class="step"><span class="n">03</span><h5>Grant Accessibility</h5><p>Needed to press the media keys and keep edge clicks out of your apps. It never reads what you type. Then menu bar → <code>Edit Settings…</code> to make it yours.</p></div>
   </div>
 </section>
 

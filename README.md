@@ -28,13 +28,18 @@ Click and slide along the edges of your trackpad to change volume and brightness
 
 ### Download
 
-Grab `Brim.zip` from [Releases](../../releases), unzip, move `Brim.app` to `/Applications`.
+1. Download `Brim.zip` from [Releases](../../releases/latest), unzip it and move `Brim.app` to `/Applications`.
+2. Open Brim. Releases aren't notarized yet, so the first time macOS says it *can't verify* the app. Click **Done** (not Move to Trash).
+3. Open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to "Brim was blocked", then confirm.
+4. Grant **Accessibility** when asked (System Settings → Privacy & Security → Accessibility → Brim).
 
-Releases are ad-hoc signed, not notarized, so the first time macOS will refuse to open it. Either right-click → **Open**, or run:
+Prefer Terminal? This skips steps 2–3:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Brim.app
+xattr -dr com.apple.quarantine /Applications/Brim.app && open /Applications/Brim.app
 ```
+
+> On macOS 15 and later, right-click → Open no longer bypasses this warning — use **Open Anyway** as above.
 
 ### Build from source
 
