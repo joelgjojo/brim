@@ -1,0 +1,146 @@
+# Brim
+
+**Free, open-source edge controls for your Mac trackpad.**
+
+Click and slide along the edges of your trackpad to change volume and brightness, scrub through videos, and give the top corners a job. The middle of the trackpad works exactly as before.
+
+| Zone | What it does |
+| --- | --- |
+| **Right edge** | Click, slide up/down → system volume (real macOS HUD, same steps as the keys) |
+| **Left edge** | Click, slide up/down → display brightness |
+| **Bottom edge** | Click, slide left/right, release → seek the video/music in the front app |
+| **Top corners** | Click 1–4 times → mute, open an app or link, press a key combo, run a Shortcut |
+
+- **Never in the way** — a gesture needs one finger that *lands* in a strip *and* a physical click. Palms, typing, scrolling and multi-finger gestures are ignored.
+- **Feels native** — haptic tick per step, the pointer freezes while you slide, Shift+Option for quarter steps.
+- **Private** — no network at all. Touches never leave your Mac.
+- **Tiny** — a single Swift menu bar app, no Dock icon, no dependencies.
+
+---
+
+## Requirements
+
+- Apple silicon Mac, macOS 14 Sonoma or later
+- Built-in Force Touch trackpad or a Magic Trackpad
+- Accessibility permission (asked on first launch)
+
+## Install
+
+### Download
+
+Grab `Brim.zip` from [Releases](../../releases), unzip, move `Brim.app` to `/Applications`.
+
+Releases are ad-hoc signed, not notarized, so the first time macOS will refuse to open it. Either right-click → **Open**, or run:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/Brim.app
+```
+
+### Build from source
+
+Needs the Xcode command line tools (`xcode-select --install`).
+
+```bash
+git clone https://github.com/joelgjojo/brim.git
+cd brim
+./scripts/build-app.sh --install
+```
+
+Then grant Accessibility when asked (System Settings → Privacy & Security → Accessibility → Brim).
+
+> **Rebuilt and gestures stopped working?** Each ad-hoc build has a new signature, so macOS silently drops the old permission. Remove Brim from the Accessibility list with **–** and add it again. To avoid this, sign with a stable identity: `SIGN_ID="Apple Development: you@example.com" ./scripts/build-app.sh --install`.
+
+## Settings
+
+Menu bar icon → **Edit Settings…** opens `~/Library/Application Support/Brim/config.json`. Save it, then **Reload Settings**.
+
+```json
+{
+  "enabled": true,
+  "edgeWidth": 0.10,
+  "bottomHeight": 0.12,
+  "cornerSize": 0.15,
+  "stepDistance": 0.045,
+  "scrubStepDistance": 0.035,
+  "scrubSecondsPerStep": 5,
+  "swapSides": false,
+  "haptics": true,
+  "corners": {
+    "topLeft":  { "1": { "type": "mute" } },
+    "topRight": {
+      "1": { "type": "keys", "key": "5", "modifiers": ["cmd", "shift"] },
+      "2": { "type": "keys", "key": "up", "modifiers": ["ctrl"] },
+      "3": { "type": "app",  "value": "com.apple.Notes" }
+    }
+  }
+}
+```
+
+All sizes are fractions of the trackpad (0.10 = 10%). Missing keys fall back to the defaults.
+
+**Corner action types**
+
+| `type` | Fields | Example |
+| --- | --- | --- |
+| `mute` | — | `{ "type": "mute" }` |
+| `playPause` | — | `{ "type": "playPause" }` |
+| `app` | `value`: bundle id or `.app` path. Clicking again while it's in front hides it. | `{ "type": "app", "value": "com.microsoft.VSCode" }` |
+| `url` | `value`: URL, file or folder path. Optional `browser` bundle id. | `{ "type": "url", "value": "https://github.com", "browser": "com.google.Chrome" }` |
+| `keys` | `key` + `modifiers` (`cmd`, `shift`, `option`, `ctrl`, `fn`) | `{ "type": "keys", "key": "q", "modifiers": ["ctrl", "cmd"] }` (lock screen) |
+| `shortcut` | `value`: name in the Shortcuts app | `{ "type": "shortcut", "value": "Focus On" }` |
+
+A corner with no actions stays a normal part of the trackpad.
+
+## How it works
+
+```
+MultitouchSupport (private framework, loaded with dlopen)
+        │  raw finger positions, ~100 Hz
+        ▼
+  TouchTracker ── where each finger landed / is now
+        │
+CGEventTap (left mouse down/drag/up)  ──►  GestureEngine
+        │                                     │ decides: edge gesture or normal click?
+        │ swallowed if it's a gesture         ├─ volume / brightness → NX media key events (native HUD)
+        ▼                                     ├─ timeline → arrow keys to the front app on release
+    your apps                                 └─ corners → ActionRunner
+```
+
+| File | Role |
+| --- | --- |
+| `Multitouch.swift` | Loads MultitouchSupport, tracks fingers per trackpad |
+| `EventTap.swift` | Intercepts clicks so edge gestures never reach apps |
+| `GestureEngine.swift` | Zones, slide → steps, corner multi-click |
+| `SystemKeys.swift` | Media keys and key combos |
+| `Actions.swift` | Corner actions, haptics |
+| `HUD.swift` | Scrub overlay |
+| `Config.swift` | `config.json` model |
+| `AppDelegate.swift` | Menu bar, permissions, lifecycle |
+
+## Known limitations / roadmap
+
+PRs welcome on any of these:
+
+- [ ] **Absolute scrubbing** — the bottom edge currently sends arrow keys (works in YouTube, QuickTime, IINA, VLC, Spotify). True position seeking needs MediaRemote, which Apple locked down in macOS 15.4.
+- [ ] **Physical distances** — steps use a fraction of the trackpad, so a Magic Trackpad needs a longer slide than a MacBook. Should use millimetres.
+- [ ] **Settings window** — replace hand-editing JSON with a SwiftUI settings + welcome flow.
+- [ ] **Hot-plug** — a Magic Trackpad connected after launch is picked up only after Reload Settings or wake.
+- [ ] **Require a modifier key** option, "bottom quarter only" option.
+- [ ] App icon.
+- [ ] Notarized releases.
+
+## Contributing
+
+1. Fork, branch, `swift build` to check it compiles.
+2. Test on a real trackpad — `./scripts/build-app.sh --install`.
+3. Open a PR describing what you tested on (MacBook model / Magic Trackpad, macOS version).
+
+## Credits
+
+Inspired by [MacEdge](https://macedge.site) by Aaditya Kumar Sah — a polished paid app with the same idea. If you want a supported, notarized version with a proper settings UI, go buy it.
+
+Brim is an independent, from-scratch implementation. It uses Apple's private MultitouchSupport framework, which may change in future macOS releases.
+
+## License
+
+[MIT](LICENSE) © 2026 Joel G Jojo · [VYQO DSGN](https://vyqo-dsgn.vercel.app)
