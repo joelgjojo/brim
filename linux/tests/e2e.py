@@ -19,7 +19,9 @@ import brim as B  # noqa: E402
 
 MAX = 1000
 BTN_TOOL_FINGER = 0x145
-KEY_NAMES = {v: k for k, v in B.KEY.items()}
+KEY_NAMES = {}
+for _k, _v in B.KEY.items():
+    KEY_NAMES.setdefault(_v, _k)  # first name wins: 'super' not 'meta', 'printscreen' not 'print'
 
 
 def make_pad():

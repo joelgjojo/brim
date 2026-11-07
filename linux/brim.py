@@ -357,7 +357,8 @@ class Engine:
         self.xmin, self.xspan = xi[1], max(1, xi[2] - xi[1])
         self.ymin, self.yspan = yi[1], max(1, yi[2] - yi[1])
         self.slot = 0
-        self.slots = {}          # slot -> {"id", "x", "y"}
+        self.slots = {}          # slot -> {"id", "x", "y"}; id -1 = empty. Positions persist like the kernel's,
+                                 # which won't resend a value that didn't change since the last finger in that slot.
         self.touches = {}        # tracking id -> {"start": (x, y), "cur": (x, y)}
         self.frame = []
         self.swallowing = False
@@ -410,26 +411,23 @@ class Engine:
         frame, self.frame = self.frame, []
         out = []
         button = None
-        new_ids = set()
         slot = self.slot
         for t, c, v in frame:
             if t == EV_ABS:
                 if c == ABS_MT_SLOT:
                     slot = v
                 elif c == ABS_MT_TRACKING_ID:
-                    if v < 0:
-                        self.slots.pop(slot, None)
-                    else:
-                        self.slots[slot] = {"id": v, "x": self.slots.get(slot, {}).get("x", 0), "y": self.slots.get(slot, {}).get("y", 0)}
-                        new_ids.add(v)
-                elif c in (ABS_MT_POSITION_X, ABS_MT_POSITION_Y) and slot in self.slots:
-                    self.slots[slot]["x" if c == ABS_MT_POSITION_X else "y"] = v
+                    self.slots.setdefault(slot, {"id": -1, "x": 0, "y": 0})["id"] = v
+                elif c in (ABS_MT_POSITION_X, ABS_MT_POSITION_Y):
+                    self.slots.setdefault(slot, {"id": -1, "x": 0, "y": 0})["x" if c == ABS_MT_POSITION_X else "y"] = v
             elif t == EV_KEY and c == BTN_LEFT:
                 button = v
 
         # Touches by tracking id, with where each one landed.
         alive = {}
         for s in self.slots.values():
+            if s["id"] < 0:
+                continue
             p = self.norm(s["x"], s["y"])
             prev = self.touches.get(s["id"])
             alive[s["id"]] = {"start": prev["start"] if prev else p, "cur": p}
@@ -453,8 +451,8 @@ class Engine:
                 if c in (ABS_X, ABS_Y):
                     continue
                 if c in (ABS_MT_POSITION_X, ABS_MT_POSITION_Y):
-                    sid = self.slots.get(slot, {}).get("id")
-                    if sid is not None and sid in self.known_ids:
+                    sid = self.slots.get(slot, {}).get("id", -1)
+                    if sid >= 0 and sid in self.known_ids:
                         continue  # hold this finger still
             out.append((t, c, v))
         self.slot = slot
