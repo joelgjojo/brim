@@ -65,29 +65,44 @@ Then grant Accessibility when asked (System Settings → Privacy & Security → 
 
 ## Windows (beta)
 
-Brim also runs on Windows 10/11 laptops with a **Precision Touchpad** (Settings → Bluetooth & devices → Touchpad says *"Your PC has a precision touchpad"*). Same gestures, same `config.json`; it lives in the system tray.
+Brim also runs on Windows 10/11 laptops. Same gestures, same `config.json`; it lives in the system tray. **Beta:** please report anything odd.
 
-**Install** — paste into PowerShell:
+### Install on Windows
 
-```powershell
-irm https://joelgjojo.github.io/brim/install.ps1 | iex
-```
+1. **Check your touchpad.** Open **Settings → Bluetooth & devices → Touchpad**. It should say *"Your PC has a precision touchpad"*. If it doesn't, Brim can't read your fingers (older Synaptics/ELAN drivers aren't supported).
+2. **Install.** Open **PowerShell** (Start → type *PowerShell*) and paste:
 
-Or download `Brim-Windows-x64.zip` (most laptops) or `Brim-Windows-arm64.zip` (Snapdragon / Copilot+ PCs) from the [Windows release](../../releases?q=windows&expanded=true), unzip and run `Brim.exe`. It isn't code-signed, so SmartScreen may say *"Windows protected your PC"* → **More info → Run anyway**.
+   ```powershell
+   irm https://joelgjojo.github.io/brim/install.ps1 | iex
+   ```
 
-| | Windows |
+   It installs to your user folder (no admin), adds Brim to the Start menu and starts it.
+
+   *Or by hand:* download `Brim-Windows-x64.zip` (most laptops) or `Brim-Windows-arm64.zip` (Snapdragon / Copilot+ PCs) from the [Windows release](../../releases?q=windows&expanded=true), unzip, double-click `Brim.exe`. If SmartScreen says *"Windows protected your PC"* → **More info → Run anyway** (Brim isn't code-signed).
+3. **Find it in the tray.** Click **^** next to the clock — the dashed green rectangle is Brim. Right-click it → **Start with Windows** so it's always on.
+
+### Use it
+
+Every edge gesture is **click, hold, slide** — one finger, starting inside the strip. A normal click in the middle of the touchpad still works as before.
+
+| Edge | Steps |
 | --- | --- |
-| Right edge | Volume, with the Windows volume popup (one step = one volume key) |
-| Left edge | Brightness of the built-in screen (external monitors aren't supported) |
-| Bottom edge | Seek on release (arrow keys), same as the Mac |
-| Top corners | Click **or tap** — defaults: top-left mute, top-right Snipping Tool / double-click Task View |
-| Fine steps | Hold Shift+Alt while sliding |
+| **Right edge → volume** | Put one finger on the right edge, press down to click, keep holding and slide **up** (louder) or **down** (quieter). The Windows volume popup shows each step. |
+| **Left edge → brightness** | Same on the left edge. A small Brim pill shows the level. Works on the laptop's own screen, not external monitors. |
+| **Bottom edge → scrub (seek a video)** | 1. Play a video and click on it once so its window is in front. 2. Put one finger on the bottom edge, click and hold. 3. Slide **right** to go forward or **left** to go back — a pill shows how far, e.g. **▶▶ +30s** (5 s per step). 4. **Let go** and the video jumps. Slide out of the strip before letting go to cancel. |
+| **Top corners → shortcuts** | **Click or tap** a top corner. Top-left: mute. Top-right: once = Snipping Tool, twice = Task View. Change them in settings. |
+| **Finer steps** | Hold **Shift + Alt** while sliding. |
 
-Settings live in `%APPDATA%\Brim\config.json` (tray → Edit Settings…). Key combos use `ctrl`, `shift`, `alt`, `win` (`cmd` is treated as `ctrl`), and there's a Windows-only `run` action: `{ "type": "run", "value": "explorer.exe shell:Downloads" }`. Something off? Tray → **Open Log** and paste it in an issue.
+**Scrub works with** YouTube, Netflix and most video sites in Chrome/Edge (click the video first), plus any player that seeks with the ← → arrow keys. Some desktop players (e.g. VLC) use Shift/Alt/Ctrl + arrows instead, so plain scrubbing may do nothing there — tell us which player and we'll add it.
 
-Not supported on Windows: haptic ticks, older non-Precision touchpads, and input into apps running as administrator (Windows blocks that).
+### Settings, help, uninstall
 
-Source: [`windows/`](windows) (C# / .NET 8, no install needed — the exe is self-contained).
+- **Settings:** tray → **Edit Settings…** opens `%APPDATA%\Brim\config.json`; save, then tray → **Reload Settings**. Key combos use `ctrl`, `shift`, `alt`, `win` (`cmd` is treated as `ctrl`), and there's a Windows-only `run` action: `{ "type": "run", "value": "explorer.exe shell:Downloads" }`.
+- **Something wrong?** Tray → **Open Log**, and paste it into a [GitHub issue](../../issues).
+- **Uninstall:** tray → Quit Brim, then delete `%LOCALAPPDATA%\Programs\Brim` and the *Brim* Start menu shortcut (and untick *Start with Windows* first if you turned it on).
+- **Not supported on Windows:** haptic ticks, older non-Precision touchpads, and controlling apps that run as administrator (Windows blocks that).
+
+Source: [`windows/`](windows) (C# / .NET 8; the exe is self-contained, nothing else to install).
 
 ## Settings
 
