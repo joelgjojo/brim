@@ -58,7 +58,7 @@ cat > "$HOME/.config/autostart/brim.desktop" <<EOF
 Type=Application
 Name=Brim
 Comment=Edge controls for your touchpad
-Exec=$BIN/brim
+Exec=$APP/brim.py
 X-GNOME-Autostart-enabled=true
 NoDisplay=true
 EOF
@@ -66,7 +66,7 @@ EOF
 say "Starting Brim…"
 pkill -f "$APP/brim.py" 2>/dev/null || true
 sleep 0.5
-nohup "$BIN/brim" >/dev/null 2>&1 &
+nohup "$APP/brim.py" >/dev/null 2>&1 &
 sleep 2
 
 LOG="${XDG_STATE_HOME:-$HOME/.local/state}/brim/brim.log"
