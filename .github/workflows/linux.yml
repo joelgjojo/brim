@@ -23,11 +23,8 @@ jobs:
           python3 -m py_compile linux/brim.py linux/tests/e2e.py
           bash -n docs/install-linux.sh
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.8"
-      - name: Compiles on Python 3.8
-        run: python -m py_compile linux/brim.py
+      - name: Compiles on Python 3.8 (oldest supported)
+        run: docker run --rm -v "$PWD/linux:/w:ro" python:3.8-slim python -c "import ast,sys; ast.parse(open('/w/brim.py').read()); import importlib.util as u; s=u.spec_from_file_location('brim','/w/brim.py'); m=u.module_from_spec(s); s.loader.exec_module(m); print('ok', sys.version.split()[0])"
 
       - name: Enable uinput
         run: |
