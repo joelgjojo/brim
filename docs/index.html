@@ -167,11 +167,12 @@ footer a{color:var(--mute)}
 </nav>
 
 <header class="hero wrap">
-  <span class="eyebrow">Free · Open source · macOS 14+</span>
+  <span class="eyebrow">Free · Open source · macOS 14+ · Windows beta</span>
   <h1>The edges of your<br>trackpad were <em>idle.</em></h1>
   <p class="lede">Brim turns the thin strips around your Mac trackpad into volume, brightness and a video scrubber — and the top corners into shortcuts. The middle stays exactly the same.</p>
   <div class="cta">
     <a class="btn primary release" href="#">Download for Mac</a>
+    <a class="btn" href="#windows">Windows (beta) ↓</a>
     <a class="btn" href="#try">Try it in your browser ↓</a>
   </div>
   <p class="meta">v0.1.0 · Apple silicon · MIT</p>
@@ -244,6 +245,19 @@ footer a{color:var(--mute)}
     <div class="step"><span class="n">02</span><h5>Allow it to open</h5><p>Brim isn't notarized yet, so macOS warns the first time. Click <b>Done</b>, then System Settings → Privacy &amp; Security → <b>Open Anyway</b>. Or run <code>xattr -dr com.apple.quarantine /Applications/Brim.app</code>.</p></div>
     <div class="step"><span class="n">03</span><h5>Grant Accessibility</h5><p>Needed to press the media keys and keep edge clicks out of your apps. It never reads what you type. Then menu bar → <code>Edit Settings…</code> to make it yours.</p></div>
   </div>
+
+  <h2 id="windows" style="margin-top:96px">On Windows? <em style="font-style:italic;color:var(--acc)">Beta.</em></h2>
+  <p class="sub">Same gestures on Windows 10/11 laptops with a Precision Touchpad. Paste into PowerShell:</p>
+  <div class="term">
+    <div class="term-top"><span></span><span></span><span></span><button class="copy" id="copy-win">copy</button></div>
+<pre><span class="c"># installs to your user folder, no admin, no SmartScreen prompt</span>
+<span class="p">PS&gt;</span> irm https://joelgjojo.github.io/brim/install.ps1 | iex</pre>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h5>Check your touchpad</h5><p>Settings → Bluetooth &amp; devices → Touchpad should say <b>"Your PC has a precision touchpad"</b>. Older Synaptics/ELAN drivers won't work.</p></div>
+    <div class="step"><span class="n">02</span><h5>Install</h5><p>Run the line above, or grab <code>Brim-Windows-x64.zip</code> (<code>arm64</code> for Snapdragon PCs) from <a href="https://github.com/joelgjojo/brim/releases?q=windows&amp;expanded=true">Releases</a>. SmartScreen warning? <b>More info → Run anyway</b>.</p></div>
+    <div class="step"><span class="n">03</span><h5>Find it in the tray</h5><p>Click <b>^</b> next to the clock. Right-click → <b>Start with Windows</b>. Corners also work with a tap. Report bugs with tray → <b>Open Log</b>.</p></div>
+  </div>
 </section>
 
 <section class="oss wrap" id="oss">
@@ -279,6 +293,9 @@ document.querySelectorAll(".repo-text").forEach(s => s.textContent = REPO + ".gi
 
 document.getElementById("copy-one").addEventListener("click", e => {
   navigator.clipboard?.writeText("curl -fsSL https://joelgjojo.github.io/brim/install.sh | bash").then(() => { e.target.textContent = "copied"; setTimeout(() => e.target.textContent = "copy", 1400); });
+});
+document.getElementById("copy-win").addEventListener("click", e => {
+  navigator.clipboard?.writeText("irm https://joelgjojo.github.io/brim/install.ps1 | iex").then(() => { e.target.textContent = "copied"; setTimeout(() => e.target.textContent = "copy", 1400); });
 });
 document.getElementById("copy").addEventListener("click", e => {
   const text = `git clone ${REPO}.git\ncd brim\n./scripts/build-app.sh --install`;

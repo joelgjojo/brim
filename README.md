@@ -1,6 +1,6 @@
 # Brim
 
-**Free, open-source edge controls for your Mac trackpad.**
+**Free, open-source edge controls for your Mac trackpad.** Now in beta for Windows touchpads too — [see below](#windows-beta).
 
 Click and slide along the edges of your trackpad to change volume and brightness, scrub through videos, and give the top corners a job. The middle of the trackpad works exactly as before.
 
@@ -62,6 +62,32 @@ cd brim
 Then grant Accessibility when asked (System Settings → Privacy & Security → Accessibility → Brim).
 
 > **Rebuilt and gestures stopped working?** Each ad-hoc build has a new signature, so macOS silently drops the old permission. Remove Brim from the Accessibility list with **–** and add it again. To avoid this, sign with a stable identity: `SIGN_ID="Apple Development: you@example.com" ./scripts/build-app.sh --install`.
+
+## Windows (beta)
+
+Brim also runs on Windows 10/11 laptops with a **Precision Touchpad** (Settings → Bluetooth & devices → Touchpad says *"Your PC has a precision touchpad"*). Same gestures, same `config.json`; it lives in the system tray.
+
+**Install** — paste into PowerShell:
+
+```powershell
+irm https://joelgjojo.github.io/brim/install.ps1 | iex
+```
+
+Or download `Brim-Windows-x64.zip` (most laptops) or `Brim-Windows-arm64.zip` (Snapdragon / Copilot+ PCs) from the [Windows release](../../releases?q=windows&expanded=true), unzip and run `Brim.exe`. It isn't code-signed, so SmartScreen may say *"Windows protected your PC"* → **More info → Run anyway**.
+
+| | Windows |
+| --- | --- |
+| Right edge | Volume, with the Windows volume popup (one step = one volume key) |
+| Left edge | Brightness of the built-in screen (external monitors aren't supported) |
+| Bottom edge | Seek on release (arrow keys), same as the Mac |
+| Top corners | Click **or tap** — defaults: top-left mute, top-right Snipping Tool / double-click Task View |
+| Fine steps | Hold Shift+Alt while sliding |
+
+Settings live in `%APPDATA%\Brim\config.json` (tray → Edit Settings…). Key combos use `ctrl`, `shift`, `alt`, `win` (`cmd` is treated as `ctrl`), and there's a Windows-only `run` action: `{ "type": "run", "value": "explorer.exe shell:Downloads" }`. Something off? Tray → **Open Log** and paste it in an issue.
+
+Not supported on Windows: haptic ticks, older non-Precision touchpads, and input into apps running as administrator (Windows blocks that).
+
+Source: [`windows/`](windows) (C# / .NET 8, no install needed — the exe is self-contained).
 
 ## Settings
 
