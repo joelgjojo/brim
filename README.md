@@ -1,6 +1,6 @@
 # Brim
 
-**Free, open-source edge controls for your Mac trackpad.** Now in beta for Windows touchpads too — [see below](#windows-beta).
+**Free, open-source edge controls for your Mac trackpad.** Now in beta for [Windows](#windows-beta) and [Linux](#linux-beta) too.
 
 Click and slide along the edges of your trackpad to change volume and brightness, scrub through videos, and give the top corners a job. The middle of the trackpad works exactly as before.
 
@@ -103,6 +103,41 @@ Every edge gesture is **click, hold, slide** — one finger, starting inside the
 - **Not supported on Windows:** haptic ticks, older non-Precision touchpads, and controlling apps that run as administrator (Windows blocks that).
 
 Source: [`windows/`](windows) (C# / .NET 8; the exe is self-contained, nothing else to install).
+
+## Linux (beta)
+
+Works on X11 **and** Wayland (GNOME, KDE Plasma, and others), on any laptop touchpad that can physically click. It's a single Python file with no dependencies (Python 3.8+, which every distro has).
+
+### Install on Linux
+
+1. **Install.** Open a terminal and paste:
+
+   ```bash
+   curl -fsSL https://joelgjojo.github.io/brim/install-linux.sh | bash
+   ```
+
+   It asks for your password **once**, to add a small udev rule. That rule lets your logged-in user read the **touchpad only** (not the keyboard) and create virtual input devices — the same method Steam uses for game controllers. Brim then starts now and at every login.
+2. **If it says "log out and back in"**, do that once; Brim starts by itself after.
+
+### Use it
+
+Same as everywhere else — one finger, **click, hold, slide**, starting inside the strip:
+
+| Edge | Steps |
+| --- | --- |
+| **Right edge → volume** | Click and hold on the right edge, slide **up** (louder) or **down**. Your desktop shows its normal volume popup. |
+| **Left edge → brightness** | Same on the left edge (your desktop's brightness popup). |
+| **Bottom edge → scrub** | Click the video once so it's in front. Click and hold the bottom edge, slide **right** (forward) or **left** (back), **let go** — it jumps 5 s per step. Slide out of the strip first to cancel. |
+| **Top corners → shortcuts** | **Click** a top corner. Top-left: mute. Top-right: once = screenshot (Print Screen), twice = Super (Activities / app launcher). |
+
+Differences from the Mac: no on-screen scrub label, no Shift+Option fine steps, and corners need a physical click (tap-to-click happens inside your desktop, after Brim). Tip: to keep the cursor from moving while you slide, Brim holds it still until you lift your finger.
+
+### Settings, help, uninstall
+
+- **Settings:** `~/.config/brim/config.json` (same format as the Mac; key combos use `ctrl`, `shift`, `alt`, `super`; `app` / `run` take a command line). Reload with `pkill -HUP -f brim.py`.
+- **Something wrong?** The log is at `~/.local/state/brim/brim.log` — paste it into a [GitHub issue](../../issues). `~/.local/bin/brim --list` shows which touchpad Brim found.
+- **Uninstall:** `pkill -f brim.py; rm -rf ~/.local/share/brim ~/.local/bin/brim ~/.config/autostart/brim.desktop`, then `sudo rm /etc/udev/rules.d/70-brim.rules /etc/modules-load.d/brim.conf`.
+- **How it works:** Brim grabs the touchpad and re-creates it as an identical virtual touchpad, passing everything through except edge clicks; volume/brightness/arrows go out through a virtual keyboard. If Brim stops, the kernel hands the real touchpad straight back. Source: [`linux/brim.py`](linux/brim.py), with an [end-to-end test](linux/tests/e2e.py) that drives a simulated touchpad in CI.
 
 ## Settings
 

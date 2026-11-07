@@ -167,12 +167,13 @@ footer a{color:var(--mute)}
 </nav>
 
 <header class="hero wrap">
-  <span class="eyebrow">Free · Open source · macOS 14+ · Windows beta</span>
+  <span class="eyebrow">Free · Open source · macOS · Windows &amp; Linux beta</span>
   <h1>The edges of your<br>trackpad were <em>idle.</em></h1>
   <p class="lede">Brim turns the thin strips around your Mac trackpad into volume, brightness and a video scrubber — and the top corners into shortcuts. The middle stays exactly the same.</p>
   <div class="cta">
     <a class="btn primary release" href="#">Download for Mac</a>
     <a class="btn" href="#windows">Windows (beta) ↓</a>
+    <a class="btn" href="#linux">Linux (beta) ↓</a>
     <a class="btn" href="#try">Try it in your browser ↓</a>
   </div>
   <p class="meta">v0.1.0 · Apple silicon · MIT</p>
@@ -264,6 +265,19 @@ footer a{color:var(--mute)}
     <div class="step"><span class="n">⇥</span><h5>Scrub a video</h5><p>Click the video once so it's in front. Click and hold the <b>bottom edge</b>, slide right (forward) or left (back) — a pill shows <b>+30s</b> — then <b>let go</b> and it jumps. Works on YouTube, Netflix and players that seek with ← →.</p></div>
     <div class="step"><span class="n">⌜⌝</span><h5>Corners</h5><p><b>Click or tap</b> a top corner. Top-left mutes. Top-right: once for Snipping Tool, twice for Task View. Change them in tray → <b>Edit Settings…</b></p></div>
   </div>
+
+  <h2 id="linux" style="margin-top:96px">On Linux? <em style="font-style:italic;color:var(--acc)">Beta.</em></h2>
+  <p class="sub">X11 and Wayland — GNOME, KDE and friends. One Python file, no dependencies. Paste into a terminal:</p>
+  <div class="term">
+    <div class="term-top"><span></span><span></span><span></span><button class="copy" id="copy-linux">copy</button></div>
+<pre><span class="c"># asks for your password once (a udev rule: touchpad access only, not your keyboard)</span>
+<span class="p">$</span> curl -fsSL https://joelgjojo.github.io/brim/install-linux.sh | bash</pre>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">01</span><h5>Install</h5><p>Run the line above. If it asks you to, log out and back in once — Brim then starts by itself at every login.</p></div>
+    <div class="step"><span class="n">02</span><h5>Slide &amp; scrub</h5><p>Click, hold and slide the right edge for volume, left for brightness (your desktop's own popups). Bottom edge: slide, <b>let go</b>, the video jumps.</p></div>
+    <div class="step"><span class="n">03</span><h5>Corners &amp; settings</h5><p>Click top-left to mute; top-right once for a screenshot, twice for Activities. Edit <code>~/.config/brim/config.json</code>, log at <code>~/.local/state/brim/brim.log</code>.</p></div>
+  </div>
 </section>
 
 <section class="oss wrap" id="oss">
@@ -299,6 +313,9 @@ document.querySelectorAll(".repo-text").forEach(s => s.textContent = REPO + ".gi
 
 document.getElementById("copy-one").addEventListener("click", e => {
   navigator.clipboard?.writeText("curl -fsSL https://joelgjojo.github.io/brim/install.sh | bash").then(() => { e.target.textContent = "copied"; setTimeout(() => e.target.textContent = "copy", 1400); });
+});
+document.getElementById("copy-linux").addEventListener("click", e => {
+  navigator.clipboard?.writeText("curl -fsSL https://joelgjojo.github.io/brim/install-linux.sh | bash").then(() => { e.target.textContent = "copied"; setTimeout(() => e.target.textContent = "copy", 1400); });
 });
 document.getElementById("copy-win").addEventListener("click", e => {
   navigator.clipboard?.writeText("irm https://joelgjojo.github.io/brim/install.ps1 | iex").then(() => { e.target.textContent = "copied"; setTimeout(() => e.target.textContent = "copy", 1400); });
