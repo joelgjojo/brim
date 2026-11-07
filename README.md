@@ -26,6 +26,14 @@ Click and slide along the edges of your trackpad to change volume and brightness
 
 ## Install
 
+### One line (easiest)
+
+```bash
+curl -fsSL https://joelgjojo.github.io/brim/install.sh | bash
+```
+
+Downloads the latest release into `/Applications` and opens it — no "can't verify" warning, because files fetched with `curl` aren't quarantined. Then grant **Accessibility** (System Settings → Privacy & Security → Accessibility → Brim). [Read the script](docs/install.sh) first if you like; it's short.
+
 ### Download
 
 1. Download `Brim.zip` from [Releases](../../releases/latest), unzip it and move `Brim.app` to `/Applications`.

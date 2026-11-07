@@ -226,7 +226,12 @@ footer a{color:var(--mute)}
 
 <section class="install wrap" id="install">
   <h2>Install in a minute.</h2>
-  <p class="sub">Download the zip from Releases (steps below), or build it yourself with the commands here.</p>
+  <p class="sub">Paste one line into Terminal — no security warnings. Or download the zip, or build it yourself.</p>
+  <div class="term" style="margin-bottom:16px">
+    <div class="term-top"><span></span><span></span><span></span><button class="copy" id="copy-one">copy</button></div>
+<pre><span class="c"># easiest: downloads the latest release into Applications and opens it</span>
+<span class="p">$</span> curl -fsSL https://joelgjojo.github.io/brim/install.sh | bash</pre>
+  </div>
   <div class="term">
     <div class="term-top"><span></span><span></span><span></span><button class="copy" id="copy">copy</button></div>
 <pre id="cmd"><span class="c"># needs Xcode command line tools</span>
@@ -235,7 +240,7 @@ footer a{color:var(--mute)}
 <span class="p">$</span> ./scripts/build-app.sh --install</pre>
   </div>
   <div class="steps">
-    <div class="step"><span class="n">01</span><h5>Download &amp; unzip</h5><p><a class="release" href="#">Get Brim.zip</a>, unzip it and drag <code>Brim.app</code> into Applications. (Or build it with the commands above.)</p></div>
+    <div class="step"><span class="n">01</span><h5>Download &amp; unzip</h5><p>Skip steps 1–2 with the one-liner above. Otherwise <a class="release" href="#">get Brim.zip</a>, unzip it and drag <code>Brim.app</code> into Applications. (Or build it with the commands above.)</p></div>
     <div class="step"><span class="n">02</span><h5>Allow it to open</h5><p>Brim isn't notarized yet, so macOS warns the first time. Click <b>Done</b>, then System Settings → Privacy &amp; Security → <b>Open Anyway</b>. Or run <code>xattr -dr com.apple.quarantine /Applications/Brim.app</code>.</p></div>
     <div class="step"><span class="n">03</span><h5>Grant Accessibility</h5><p>Needed to press the media keys and keep edge clicks out of your apps. It never reads what you type. Then menu bar → <code>Edit Settings…</code> to make it yours.</p></div>
   </div>
@@ -272,6 +277,9 @@ document.querySelectorAll(".repo").forEach(a => a.href = REPO);
 document.querySelectorAll(".release").forEach(a => a.href = REPO + "/releases/latest");
 document.querySelectorAll(".repo-text").forEach(s => s.textContent = REPO + ".git");
 
+document.getElementById("copy-one").addEventListener("click", e => {
+  navigator.clipboard?.writeText("curl -fsSL https://joelgjojo.github.io/brim/install.sh | bash").then(() => { e.target.textContent = "copied"; setTimeout(() => e.target.textContent = "copy", 1400); });
+});
 document.getElementById("copy").addEventListener("click", e => {
   const text = `git clone ${REPO}.git\ncd brim\n./scripts/build-app.sh --install`;
   navigator.clipboard?.writeText(text).then(() => { e.target.textContent = "copied"; setTimeout(() => e.target.textContent = "copy", 1400); });
