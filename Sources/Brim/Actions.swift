@@ -14,14 +14,14 @@ enum ActionRunner {
             open(action.value, browser: action.browser)
         case "keys":
             guard let name = action.key, let code = KeyMap.code(for: name) else {
-                NSLog("Brim: unknown key in action \(action)")
+                log.error("unknown key in action \(String(describing: action), privacy: .public)")
                 return
             }
             SystemKeys.key(code, flags: KeyMap.flags(action.modifiers ?? []))
         case "shortcut":
             runShortcut(action.value)
         default:
-            NSLog("Brim: unknown action type \(action.type)")
+            log.error("unknown action type \(action.type, privacy: .public)")
         }
     }
 
@@ -32,7 +32,7 @@ enum ActionRunner {
             ? URL(fileURLWithPath: (value as NSString).expandingTildeInPath)
             : NSWorkspace.shared.urlForApplication(withBundleIdentifier: value)
         guard let appURL else {
-            NSLog("Brim: app not found: \(value)")
+            log.error("app not found: \(value, privacy: .public)")
             return
         }
         if let front = NSWorkspace.shared.frontmostApplication,
@@ -66,7 +66,7 @@ enum ActionRunner {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/usr/bin/shortcuts")
         process.arguments = ["run", name]
-        do { try process.run() } catch { NSLog("Brim: shortcut failed: \(error)") }
+        do { try process.run() } catch { log.error("shortcut failed: \(String(describing: error), privacy: .public)") }
     }
 }
 

@@ -109,7 +109,7 @@ enum ConfigStore {
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
             try encoder.encode(config).write(to: url, options: .atomic)
         } catch {
-            NSLog("Brim: could not save config: \(error)")
+            log.error("could not save config: \(String(describing: error), privacy: .public)")
         }
     }
 }

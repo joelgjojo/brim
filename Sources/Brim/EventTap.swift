@@ -21,7 +21,7 @@ final class EventTap {
             callback: brimTapCallback,
             userInfo: Unmanaged.passUnretained(self).toOpaque()
         ) else {
-            NSLog("Brim: could not create event tap (Accessibility not granted?)")
+            log.error("could not create event tap (Accessibility not granted?)")
             return false
         }
         self.port = port
@@ -44,6 +44,7 @@ private func brimTapCallback(
     refcon: UnsafeMutableRawPointer?
 ) -> Unmanaged<CGEvent>? {
     if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
+        log.notice("event tap was disabled (\(type.rawValue)), re-enabling")
         if let refcon { Unmanaged<EventTap>.fromOpaque(refcon).takeUnretainedValue().reenable() }
         return Unmanaged.passUnretained(event)
     }

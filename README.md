@@ -132,7 +132,7 @@ PRs welcome on any of these:
 ## Contributing
 
 1. Fork, branch, `swift build` to check it compiles.
-2. Test on a real trackpad — `./scripts/build-app.sh --install`.
+2. Test on a real trackpad — `./scripts/build-app.sh --install`. Watch the log with `log stream --predicate 'subsystem == "com.vyqodsgn.brim"'`.
 3. Open a PR describing what you tested on (MacBook model / Magic Trackpad, macOS version).
 
 ## Credits

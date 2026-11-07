@@ -66,6 +66,11 @@ final class GestureEngine {
     // MARK: - Mouse events (from EventTap). Return true to swallow.
 
     func mouseDown() -> Bool {
+        // A mouse-up can be lost if macOS disabled the tap mid-gesture. Don't stay stuck swallowing drags.
+        if isSwallowing {
+            log.notice("missed mouse-up, resetting stale gesture")
+            reset()
+        }
         guard config.enabled else { return false }
         let touches = TouchTracker.shared.snapshot()
         guard touches.count == 1,

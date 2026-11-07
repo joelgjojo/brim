@@ -104,7 +104,7 @@ final class MultitouchBridge {
               let s = dlsym(handle, "MTDeviceStart"),
               let st = dlsym(handle, "MTDeviceStop")
         else {
-            NSLog("Brim: could not load MultitouchSupport")
+            log.error("could not load MultitouchSupport")
             return false
         }
         createList = unsafeBitCast(c, to: CreateListFn.self)
@@ -128,7 +128,7 @@ final class MultitouchBridge {
             startDevice(device, 0)
             devices.append(device)
         }
-        NSLog("Brim: listening to \(devices.count) trackpad(s)")
+        log.notice("listening to \(self.devices.count) trackpad(s)")
         return !devices.isEmpty
     }
 

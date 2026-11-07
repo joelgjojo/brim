@@ -88,7 +88,7 @@ enum KeyMap {
             case "opt", "option", "alt", "⌥": f.insert(.maskAlternate)
             case "ctrl", "control", "⌃": f.insert(.maskControl)
             case "fn": f.insert(.maskSecondaryFn)
-            default: NSLog("Brim: unknown modifier \(m)")
+            default: log.error("unknown modifier \(m, privacy: .public)")
             }
         }
         return f
