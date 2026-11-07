@@ -71,8 +71,8 @@ jobs:
 
             Needs Windows 10/11 and a **Precision Touchpad** (Settings → Bluetooth & devices → Touchpad shows "Your PC has a precision touchpad").
 
-      - name: Test the one-line installer against the new release
-        if: startsWith(github.ref, 'refs/tags/windows-v')
+      - name: Test the one-line installer against the latest release
+        if: startsWith(github.ref, 'refs/tags/windows-v') || github.event_name == 'workflow_dispatch'
         shell: pwsh
         run: |
           Get-Process Brim -ErrorAction SilentlyContinue | Stop-Process -Force

@@ -15,9 +15,9 @@ $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64' -or $env:PROCESSOR_ARCHITEW6
 
 Say "Finding the latest Brim for Windows..."
 try {
-    $rel = Invoke-RestMethod 'https://api.github.com/repos/joelgjojo/brim/releases?per_page=30' -Headers @{ 'User-Agent' = 'brim-installer' } |
-        Where-Object { $_.tag_name -like 'windows-v*' } | Select-Object -First 1
-    $tag = $rel.tag_name
+    # Assign first: piping Invoke-RestMethod directly passes the whole array as one object.
+    $releases = Invoke-RestMethod 'https://api.github.com/repos/joelgjojo/brim/releases?per_page=30' -Headers @{ 'User-Agent' = 'brim-installer' }
+    $tag = @($releases | Where-Object { $_.tag_name -like 'windows-v*' } | ForEach-Object { [string]$_.tag_name })[0]
 } catch { $tag = $null }
 if (-not $tag) { $tag = 'windows-v0.1.0-beta' }
 
