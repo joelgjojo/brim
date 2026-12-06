@@ -224,9 +224,6 @@ PRs welcome on any of these:
 2. Test on a real trackpad — `./scripts/build-app.sh --install`. Watch the log with `log stream --predicate 'subsystem == "com.vyqodsgn.brim"'`.
 3. Open a PR describing what you tested on (MacBook model / Magic Trackpad, macOS version).
 
-## Credits
-
-Inspired by [MacEdge](https://macedge.site) by Aaditya Kumar Sah — a polished paid app with the same idea. If you want a supported, notarized version with a proper settings UI, go buy it.
 
 Brim is an independent, from-scratch implementation. It uses Apple's private MultitouchSupport framework, which may change in future macOS releases.
 
